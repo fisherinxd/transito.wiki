@@ -48,6 +48,48 @@ Ahora si vamos a instalar Django, solo tenemos que digitar en la terminal lo siq
 
 Si queremos una version especifica solo tenemos colocar seguidamente un **==** y seguido la version de este modo:
 >pip install django==1.8
+
+Ahora si vamos a crear nuestro proyecto en Django ,para esto nos situamos en la ruta donde querramos que vaya el proyecto y digitamos en la terminal lo siguiente:
+>django-admin.py startproject miproyecto 
+
+Suponiendo que tenemos todo configurado y que esta en marcha nuestra base de datos (en Postgres) vamos a configurar 
+un archivo que se crea a lo que iniciamos nuestro nuevo proyecto ,este es el archivo llamado **settings.py** ,lo abrimos y colocamos lo siguien:
+ ``` [language]
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'Ejemplo_DB',
+        'USER': 'Ejemplo_Usuario',
+        'PASSWORD': 'password_usuario',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
  
+ ```
+Ahora vamos a crear una aplicacion para hacer funcionar todo , para esto nos vamos a la tura que deseemos y digitamos esto en la terminal:
+>python manage.py startapp transito
+
+En este punto que tenemos ya casi todo solo nos falta el modelo en python , para que el administrador de Django pueda interpretar los datos para eso tenemos que digitar el siguiente comando en la terminal:
+>python manage.py inspectdb > mysite/myapp/models.py
+
+este **inspectdb** lo que hace es determinar una representacion del modelo que usara Django para cada una de las tablas de la base de datos y luego transforma todo eso en codigo Python y finalmente nos crea un archivo **models.py** donde esta todo el codigo generado en la ruta donde se indica en el comando. Como hemos generado el modelo dentro de la aplicacion solo tenemos que migrar todos los datos para que podamos ver los cambios. Para migrar los datos se digita lo siguiente:
+>python manage.py makemigrations
+
+>python manage.py migrate
+
+finalmente para acceder al admin de Django y ver los cambios que hemos realizado ,tenemos que crear un super usuario y lo creamos de la siguiente manera en la terminal:
+>python manage.py createsuperuser
+
+Ahora si podemos ver lo que hemos hecho asi que tenemos que correr el servidor y entrar a un navegador web en la siguiente [url](127.0.0.1:8000/admin) y para correr el servidor digitamos lo siguiente en la terminal:
+>python manage.py runserver
+
+Finalmete si queremos visualizar los datos fuera del admin de Django tenemos que configurar  las vistas y las url's , tambien podemos incluir plantillas para que nuestro trabajo se vea mas estilizado.
+
+
+
+
+
+
 
 
