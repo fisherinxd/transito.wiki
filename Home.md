@@ -8,7 +8,7 @@ Contiene la lógica de la página, donde declaramos nuestras vistas y donde le v
 No precisamente este archivo html se va a llamar 'index', puede tener cualquier nombre , en este archivo lo vamos a utilizar para hacer el diseño de nuestras plantillas , donde usaremos declaraciones que interprete Django
 
 #Instalando Django:
-Django esta escrito en codigo python por lo tanto tenemos que instalar la versión 2 o 3 de este mismo, por lo general en linux 'Ubuntu' ya llega instalado alguna versión pero para constatar que tenemos una abrimos una terminal y procedemos a digitar lo siquiente: **Python 2.7** o  **Python3** y nos aparecera algo como esto:
+Django esta escrito en código python por lo tanto tenemos que instalar la versión 2 o 3 de este mismo, por lo general en linux 'Ubuntu' ya llega instalado alguna versión pero para constatar que tenemos una abrimos una terminal y procedemos a digitar lo siquiente: **Python 2.7** o  **Python3** y nos aparecera algo como esto:
 >Python 3.5.2 (default, Aug  8 2016, 10:57:32) 
 [GCC 5.4.0 20160609] on linux
 Type "help", "copyright", "credits" or "license" for more information.
@@ -74,7 +74,7 @@ Ahora vamos a crear una aplicación para hacer funcionar todo , para esto nos va
 En este punto ,solo nos falta el modelo de la base de datos en python  para que el administrador de Django pueda interpretar los datos , para eso tenemos que digitar el siguiente comando en la terminal:
 >python manage.py inspectdb > mysite/myapp/models.py
 
-este **inspectdb** lo que hace es determinar una representación del modelo que usara Django para cada una de las tablas de la base de datos y luego transforma todo eso en codigo Python ,finalmente nos crea un archivo **models.py** donde está todo el codigo generado en la ruta donde se indica en el comando. Como hemos generado el modelo dentro de la aplicacion solo tenemos que migrar todos los datos para que podamos ver los cambios. Para migrar los datos se digita lo siguiente:
+este **inspectdb** lo que hace es determinar una representación del modelo que usara Django para cada una de las tablas de la base de datos y luego transforma todo eso en código Python ,finalmente nos crea un archivo **models.py** donde está todo el código generado en la ruta donde se indica en el comando. Como hemos generado el modelo dentro de la aplicacion solo tenemos que migrar todos los datos para que podamos ver los cambios. Para migrar los datos se digita lo siguiente:
 >python manage.py makemigrations
 
 >python manage.py migrate
@@ -85,7 +85,7 @@ finalmente para acceder al admin de Django y ver los cambios que hemos realizado
 Ahora si podemos ver lo que hemos hecho ,así que tenemos que correr el servidor y entrar a un navegador web en la siguiente [url](https://127.0.0.1:8000/admin) y para correr el servidor digitamos lo siguiente en la terminal:
 >python manage.py runserver
 
-Finalmete si queremos visualizar los datos fuera del admin de Django tenemos que configurar  las vistas y las url's , tambien podemos incluir plantillas para que nuestro trabajo se vea más estilizado.
+Finalmete si queremos visualizar los datos fuera del admin de Django tenemos que configurar  las vistas y las url's , también podemos incluir plantillas para que nuestro trabajo se vea más estilizado.
 
 
 
